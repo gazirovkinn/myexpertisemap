@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try MyExpertiseMap with your WU courses</title>
+<meta name="description" content="Tick the courses you completed and see the skills behind them, each traced to the syllabus. Runs in your browser; nothing is sent anywhere.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='5' fill='%231859a8'/%3E%3Ccircle cx='6' cy='8' r='3' fill='none' stroke='%2318181c' stroke-width='2'/%3E%3Ccircle cx='26' cy='9' r='3' fill='none' stroke='%2318181c' stroke-width='2'/%3E%3Ccircle cx='22' cy='26' r='3' fill='none' stroke='%2318181c' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body class="demo-page">
+<a class="skip" href="#courses">Skip to the course list</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 8 16 16 26 9M16 16l6 10" stroke="#18181c" stroke-width="1.5" fill="none"/><circle cx="16" cy="16" r="5" fill="#1859a8"/><circle cx="6" cy="8" r="3" fill="#fff" stroke="#18181c" stroke-width="2"/><circle cx="26" cy="9" r="3" fill="#fff" stroke="#18181c" stroke-width="2"/><circle cx="22" cy="26" r="3" fill="#fff" stroke="#18181c" stroke-width="2"/></svg>MyExpertiseMap</a>
+    <nav aria-label="Main">
+      <a href="index.html" class="hide-sm">About</a>
+      <a href="demo.html" aria-current="page">Demo</a>
+      <a href="index.html#waitlist">Waiting list</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap demo-intro">
+    <h1>Your courses, turned into a skill map</h1>
+    <p>Tick the courses you have completed. The map shows which skills they built, how strong each one is, and the syllabus sentence behind every skill. Everything runs in this browser tab and is saved only on this device; nothing is sent anywhere.</p>
+    <nav class="stepnav" aria-label="Steps">
+      <a href="#courses"><b>1</b>Your courses</a>
+      <a href="#yourmap"><b>2</b>Your map</a>
+      <a href="#recruiter"><b>3</b>What a recruiter sees</a>
+    </nav>
+  </div>
+
+  <div class="wrap demo-grid">
+    <!-- STEP 1 -->
+    <section class="panel picker" id="courses" aria-labelledby="h-courses">
+      <div class="panel-head">
+        <h2 id="h-courses"><span class="n" aria-hidden="true">1</span>Your courses</h2>
+        <p>Search, tick what you completed, add a grade if you like (Austrian scale, 1 is best).</p>
+      </div>
+      <div class="tools">
+        <label class="sr-only" for="q">Search courses</label>
+        <input id="q" type="search" placeholder="Search, e.g. statistics, marketing, Python" autocomplete="off">
+        <div class="row">
+          <div class="seg" role="group" aria-label="Source">
+            <button type="button" data-src="all" aria-pressed="true">All</button>
+            <button type="button" data-src="WU Vienna" aria-pressed="false">WU</button>
+            <button type="button" data-src="online" aria-pressed="false">Online</button>
+            <button type="button" data-src="ticked" aria-pressed="false">Ticked</button>
+          </div>
+          <span class="count" id="count" aria-live="polite">0 ticked</span>
+        </div>
+        <div class="row">
+          <button type="button" class="btn small" id="sample">Load a sample student</button>
+          <button type="button" class="btn small quiet" id="clear">Clear all</button>
+        </div>
+        <p id="sampleNote" class="draftnote" hidden style="margin:0">Loaded a <strong>fictional</strong> sample: a 5th-semester WU student with a Data Science specialisation and two online courses. Not a real person.</p>
+      </div>
+      <div class="list" id="list"></div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="panel" id="yourmap" aria-labelledby="h-map">
+      <div class="panel-head">
+        <h2 id="h-map"><span class="n" aria-hidden="true">2</span>Your map</h2>
+        <p>Fields and the skills your courses built. Bigger, darker dot = stronger skill. <strong>Click any skill to see the courses and syllabus lines behind it.</strong></p>
+      </div>
+      <div class="mapwrap">
+        <svg id="map" role="group" aria-label="Skill map. Each skill is a button; the list below the map has the same skills."></svg>
+      </div>
+      <p class="map-empty" id="mapEmpty">Your map is empty. Tick a course on the left, or load the sample student.</p>
+      <div class="map-legend" aria-hidden="true">
+        <span><i style="background:#1859a8;opacity:.35"></i>introduced</span>
+        <span><i style="background:#1859a8"></i>strong</span>
+        <span><i style="border:1.2px solid #c9c6bd;background:#fcfbf8"></i>no evidence yet</span>
+      </div>
+      <details class="howcalc">
+        <summary>How strength is calculated</summary>
+        <div>
+          <p>Each course–skill link has a <b>weight</b>: 3 = the skill is central to the course, 2 = a substantial part, 1 = touched on. A grade scales it: <code>1 → 1.0, 2 → 0.9, 3 → 0.8, 4 → 0.7, 5 (failed) → 0</code>, no grade entered → 0.8.</p>
+          <p><code>evidence E = Σ weight × grade factor</code> over all your courses that teach the skill<br><code>strength = 1 − e^(−E / 4)</code></p>
+          <p>So one central course with a 1 gives 53 %, two give 78 %; more courses add less and less. Labels: under 25 % introduced, 25–50 % working, 50–75 % solid, 75 % and more strong. The weights are a first draft made by hand from the public syllabi.</p>
+        </div>
+      </details>
+      <div class="skills-split">
+        <div class="skill-list" id="skillList" aria-label="Your skills, strongest first"></div>
+        <div class="evidence" id="evidence" aria-live="polite"></div>
+      </div>
+      <div class="next" id="next">
+        <h3>What to learn next</h3>
+        <p class="draftnote" style="margin:0">Pick a role you are aiming for. These are the three courses you have not taken that close the largest gap.</p>
+        <div class="role-pick">
+          <label for="role1">Target role</label>
+          <select id="role1" data-role-select></select>
+        </div>
+        <ol id="nextList"></ol>
+      </div>
+    </section>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="wrap">
+    <section class="panel recruiter" id="recruiter" aria-labelledby="h-rec">
+      <div class="panel-head">
+        <h2 id="h-rec"><span class="n" aria-hidden="true">3</span>What a recruiter sees</h2>
+        <p>A company hiring juniors sees this for an open role, only if you opt in. Every matched skill comes with its evidence.</p>
+      </div>
+      <div class="rec-top">
+        <div class="score" aria-hidden="true">
+          <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#ecebe6" stroke-width="3"/><circle id="scoreArc" cx="18" cy="18" r="15.9" fill="none" stroke="#1859a8" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 100" style="transition:stroke-dasharray .6s cubic-bezier(.16,1,.3,1)"/></svg>
+          <div class="v" id="scoreV">0%</div>
+        </div>
+        <div>
+          <div class="role-pick" style="margin-top:0">
+            <label for="role2">Role</label>
+            <select id="role2" data-role-select></select>
+          </div>
+          <p id="roleDesc" style="margin:0;color:var(--ink-2)"></p>
+          <p id="scoreText" class="sr-only" aria-live="polite"></p>
+          <div class="verified"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.5v4.2M8 10.8v.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Verified by transcript: not yet (planned). These ticks are self-reported.</div>
+        </div>
+      </div>
+      <div class="rec-cols">
+        <div><h3>Matched skills, with evidence</h3><div id="recMatched"></div></div>
+        <div><h3>Gaps for this role</h3><div id="recMissing"></div></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="mobilebar" id="mobilebar"><span id="mbCount">0 courses ticked</span><a href="#yourmap">See map</a><a href="#recruiter">Match</a></div>
+
+<footer class="site">
+  <div class="wrap">
+    <p>A student project from Vienna. Not affiliated with WU.</p>
+    <p>Draft mapping generated from public syllabi, not validated by WU. Course data: WU directory of classes, winter semester 2026/27; provider pages for online courses.</p>
+  </div>
+</footer>
+
+<script src="data/bundle.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyExpertiseMap: see what your courses taught you</title>
+<meta name="description" content="Tick the courses you completed at university and online. See the skills they built, each traced to the syllabus and grade behind it. Free for students.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='5' fill='%231859a8'/%3E%3Ccircle cx='6' cy='8' r='3' fill='none' stroke='%2318181c' stroke-width='2'/%3E%3Ccircle cx='26' cy='9' r='3' fill='none' stroke='%2318181c' stroke-width='2'/%3E%3Ccircle cx='22' cy='26' r='3' fill='none' stroke='%2318181c' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 8 16 16 26 9M16 16l6 10" stroke="#18181c" stroke-width="1.5" fill="none"/><circle cx="16" cy="16" r="5" fill="#1859a8"/><circle cx="6" cy="8" r="3" fill="#fff" stroke="#18181c" stroke-width="2"/><circle cx="26" cy="9" r="3" fill="#fff" stroke="#18181c" stroke-width="2"/><circle cx="22" cy="26" r="3" fill="#fff" stroke="#18181c" stroke-width="2"/></svg>MyExpertiseMap</a>
+    <nav aria-label="Main">
+      <a href="#how" class="hide-sm">How it works</a>
+      <a href="#companies" class="hide-sm">For companies</a>
+      <a href="demo.html">Demo</a>
+      <a href="#waitlist">Waiting list</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>See what your courses actually taught you.</h1>
+        <p class="lede">Tick the courses you completed, at university and online. MyExpertiseMap turns them into a map of your skills, shows how strong each one is, and traces every skill back to the syllabus and grade behind it. Free for students.</p>
+        <div class="actions">
+          <a class="btn primary" href="demo.html">Try it with your WU courses <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn" href="#waitlist">Join the waiting list</a>
+        </div>
+        <p class="fine">The demo runs in your browser. Nothing you tick leaves your device.</p>
+      </div>
+      <figure class="mini" style="margin:0" aria-labelledby="miniCap">
+        <div class="mini-head"><span id="miniCap"><strong>Sample map</strong> · fictional student, 9 courses</span><span>live from the demo data</span></div>
+        <svg id="miniMap" role="img" aria-label="Sample skill map of a fictional student: fields such as data and statistics, business and marketing, with the skills built by nine courses."></svg>
+        <div class="mini-evidence" id="miniEv" aria-live="polite"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="how" aria-labelledby="h-how">
+    <div class="wrap">
+      <div class="band-head">
+        <h2 id="h-how">Three steps, built on what you already have</h2>
+        <p>Your transcript lists course titles. Behind every title is a published syllabus that says what you learned. MyExpertiseMap reads those syllabi so you do not have to start from a blank CV.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Tick your courses</h3><p>Pick the courses you completed from your university's catalogue and from online platforms such as Coursera. Add your grades if you want them to count.</p></li>
+        <li><h3>See your skill map</h3><p>Each course adds skills to your map, grouped into fields. Click any skill to see which courses built it and the syllabus sentence that says so.</p></li>
+        <li><h3>Know what to learn next</h3><p>Choose a role you are aiming for. The map shows your gaps and the three courses that would close them fastest.</p></li>
+      </ol>
+      <div class="trail" aria-label="Every skill traces back: skill, course, syllabus, grade">
+        <span class="node skill">Regression analysis</span>
+        <svg viewBox="0 0 26 14" aria-hidden="true"><path d="M2 7h20M17 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span class="node">the course that taught it</span>
+        <svg viewBox="0 0 26 14" aria-hidden="true"><path d="M2 7h20M17 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span class="node">the line in its public syllabus</span>
+        <svg viewBox="0 0 26 14" aria-hidden="true"><path d="M2 7h20M17 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span class="node">your grade</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="companies" aria-labelledby="h-co">
+    <div class="wrap companies">
+      <div>
+        <h2 id="h-co">For companies that hire juniors</h2>
+        <p style="color:var(--ink-2);font-size:1.08rem;margin-top:14px">Graduates' CVs look alike, and a course title says little. MyExpertiseMap shows you what a student can do and why we think so.</p>
+        <div class="pilot"><strong>Pilot partners wanted for spring 2027.</strong> If you hire working students, interns or graduates in Vienna, we would like to build the first shortlists with you.</div>
+      </div>
+      <div>
+        <ul>
+          <li><strong>A shortlist for your role</strong><span>Students whose skills match the role you describe, ranked by match.</span></li>
+          <li><strong>Evidence behind every skill</strong><span>Each matched skill links to the courses, syllabus lines and grades it comes from, so you can check it in a minute.</span></li>
+          <li><strong>Students who opted in</strong><span>You only see students who chose to be found and agreed to share their contact.</span></li>
+        </ul>
+        <p class="honest">Today a student's courses are self-reported. Checking them against the official transcript is planned and not built yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="waitlist" aria-labelledby="h-wl">
+    <div class="wrap waitlist">
+      <div class="band-head" style="margin-bottom:0">
+        <h2 id="h-wl">Join the waiting list</h2>
+        <p>Students: we will tell you when you can build your own map with your real courses. Companies: we will get in touch about the spring 2027 pilot.</p>
+      </div>
+      <div class="formcard">
+        <!-- WAITLIST: connected on 18.12.2026 to an insert-only table (Supabase, EU region). Visitors can add a row; nobody can read rows through the site. See privacy.html. -->
+        <div role="tablist" aria-label="I am">
+          <button type="button" role="tab" id="tab-student" aria-controls="form-student" aria-selected="true">I'm a student</button>
+          <button type="button" role="tab" id="tab-company" aria-controls="form-company" aria-selected="false" tabindex="-1">I hire juniors</button>
+        </div>
+        <form id="form-student" class="waitlist-form" role="tabpanel" aria-labelledby="tab-student" data-waitlist="student" novalidate>
+          <div class="field"><label for="s-email">Email</label><input id="s-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+          <div class="field"><label for="s-uni">University</label><input id="s-uni" name="university" type="text" autocomplete="organization" placeholder="e.g. WU Vienna"></div>
+          <div class="field"><label for="s-prog">Programme</label><input id="s-prog" name="programme" type="text" placeholder="e.g. BSc Business, Economics and Social Sciences"></div>
+          <div class="hp" aria-hidden="true"><label>Leave this field empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+          <label class="consent"><input name="consent" type="checkbox" required> <span>I agree that my details are stored so that I can be contacted about MyExpertiseMap. <a href="privacy.html">Privacy note</a></span></label>
+          <button class="btn primary" type="submit">Join as a student</button>
+          <p class="form-done" hidden role="status">You are on the list. We will write to you when you can build your own map.</p>
+          <p class="form-error" hidden role="alert"></p>
+        </form>
+        <form id="form-company" class="waitlist-form" role="tabpanel" aria-labelledby="tab-company" data-waitlist="company" hidden novalidate>
+          <div class="field"><label for="c-email">Work email</label><input id="c-email" name="work_email" type="email" autocomplete="work email" required placeholder="you@company.com"></div>
+          <div class="field"><label for="c-co">Company</label><input id="c-co" name="company" type="text" autocomplete="organization"></div>
+          <div class="field"><label for="c-roles">Roles you hire for</label><input id="c-roles" name="roles" type="text" placeholder="e.g. working students in data, junior consultants"><span class="hint">Juniors, interns, working students, graduates.</span></div>
+          <div class="hp" aria-hidden="true"><label>Leave this field empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+          <label class="consent"><input name="consent" type="checkbox" required> <span>I agree that my details are stored so that I can be contacted about MyExpertiseMap. <a href="privacy.html">Privacy note</a></span></label>
+          <button class="btn primary" type="submit">Register interest</button>
+          <p class="form-done" hidden role="status">Thank you. We will get in touch about the spring 2027 pilot.</p>
+          <p class="form-error" hidden role="alert"></p>
+        </form>
+        <p class="form-note">Stored in the EU and used only to contact you about MyExpertiseMap. You can ask to be removed at any time. <a href="privacy.html">Privacy note</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>A student project from Vienna. Not affiliated with WU.</p>
+    <p>Draft mapping generated from public syllabi, not validated by WU.</p>
+  </div>
+</footer>
+
+<script src="data/bundle.js"></script>
+<script src="assets/engine.js"></script>
+<script>
+(function () {
+  "use strict";
+  // live miniature: the fictional sample student, rendered with the demo engine
+  const M = window.MEM, D = M.D;
+  const ticked = Object.fromEntries(D.sample_student.courses);
+  const st = M.strengths(ticked);
+  M.renderMap(document.getElementById("miniMap"), st, { mini: true });
+  const top = Object.entries(st).sort((a, b) => b[1].E - a[1].E);
+  const box = document.getElementById("miniEv");
+  let i = 0;
+  function show() {
+    const [sid, o] = top[i % Math.min(top.length, 6)];
+    const e = o.evidence[0];
+    box.innerHTML = "";
+    const p = document.createElement("div");
+    const b = document.createElement("strong"); b.textContent = M.skills[sid].label + " · " + Math.round(o.s * 100) + "%";
+    const q = document.createElement("span"); q.className = "q"; q.textContent = " “" + e.phrase + "”";
+    const s = document.createElement("span"); s.className = "src"; s.textContent = "from " + e.course.title + (e.course.source === "WU Vienna" ? " (WU syllabus)" : " (" + e.course.provider + ")");
+    p.append(b, q, s); box.appendChild(p);
+    document.querySelectorAll("#miniMap .skill-node").forEach((n) => n.classList.toggle("sel", n.dataset.skill === sid));
+    i++;
+  }
+  show();
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(show, 4200);
+
+  // waitlist tabs
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  function activate(t) {
+    tabs.forEach((x) => {
+      const on = x === t;
+      x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+    });
+    t.focus();
+  }
+  tabs.forEach((t, k) => {
+    t.addEventListener("click", () => activate(t));
+    t.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); activate(tabs[(k + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]); }
+    });
+  });
+  // WAITLIST: inserts one row into an insert-only table. The key below is the public (anon) key; it can add a row and nothing else.
+  const WL_URL = "https://dhjrxjlyixmflysodlbg.supabase.co/rest/v1/waitlist";
+  const WL_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRoanJ4amx5aXhtZmx5c29kbGJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MTAwNzksImV4cCI6MjExMzE4NjA3OX0.4dxLZqMwGTBexfJMLkPQZcJu02RuK0gLr2PwBghS01I";
+  const clean = (v, n) => { v = (v || "").trim().slice(0, n); return v === "" ? null : v; };
+  document.querySelectorAll(".waitlist-form").forEach((f) => f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const done = f.querySelector(".form-done"), err = f.querySelector(".form-error"), btn = f.querySelector("button[type=submit]");
+    done.hidden = true; err.hidden = true;
+    const fd = new FormData(f);
+    const kind = f.dataset.waitlist;
+    const email = clean(fd.get(kind === "company" ? "work_email" : "email"), 200);
+    const fail = (msg) => { err.textContent = msg; err.hidden = false; };
+    if (fd.get("website")) { done.hidden = false; f.reset(); return; }           // filled by bots only
+    if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail("Please enter a valid email address.");
+    if (!f.querySelector("input[name=consent]").checked) return fail("Please tick the box so that we may store your details.");
+    const row = { kind, email, consent: true,
+      university: kind === "student" ? clean(fd.get("university"), 200) : null,
+      programme: kind === "student" ? clean(fd.get("programme"), 200) : null,
+      company: kind === "company" ? clean(fd.get("company"), 200) : null,
+      roles: kind === "company" ? clean(fd.get("roles"), 300) : null };
+    btn.disabled = true;
+    try {
+      const r = await fetch(WL_URL, { method: "POST",
+        headers: { "apikey": WL_KEY, "Authorization": "Bearer " + WL_KEY, "Content-Type": "application/json", "Prefer": "return=minimal" },
+        body: JSON.stringify(row) });
+      if (r.ok || r.status === 409) { done.hidden = false; f.reset(); }            // 409: this address is already on the list
+      else fail("That did not work. Please try again in a minute.");
+    } catch (_) { fail("No connection. Please try again in a minute."); }
+    btn.disabled = false;
+  }));
+})();
+</script>
+</body>
+</html>
